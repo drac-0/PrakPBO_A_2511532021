@@ -39,6 +39,7 @@ public abstract class AbstractChannel implements NotificationChannel {
         return sentCount;
     }
 
+
     public String getLastDelivered() {
         return lastDelivered;
     }

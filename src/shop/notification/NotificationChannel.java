@@ -1,6 +1,8 @@
 package shop.notification;
 
 public interface NotificationChannel {
-    String channelName();
+    default String channelName(){
+            return "";
+    }
     boolean send(CustomerContact contact, String message);
 }

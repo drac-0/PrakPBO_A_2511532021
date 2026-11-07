@@ -17,13 +17,16 @@ public class SmsChannel extends AbstractChannel {
     }
 
     @Override
-    protected boolean deliver(String recipient, String message) {
-        // Truncate message to maxLength and add "..." if needed
-        String truncatedMessage = message;
+    protected String prepare(String message) {
         if (message.length() > maxLength) {
-            truncatedMessage = message.substring(0, maxLength - 3) + "...";
+            return message.substring(0, maxLength - 3) + "...";
         }
-        System.out.println("[SMS to " + recipient + "] " + truncatedMessage);
+        return message;
+    }
+
+    @Override
+    protected boolean deliver(String recipient, String message) {
+        System.out.println("[SMS to " + recipient + "] " + message);
         return true;
     }
 }

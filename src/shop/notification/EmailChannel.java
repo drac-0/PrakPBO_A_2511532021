@@ -12,7 +12,6 @@ public class EmailChannel extends AbstractChannel {
 
     @Override
     protected boolean deliver(String recipient, String message) {
-        // Simulate email delivery
         System.out.println("[EMAIL to " + recipient + "] " + message);
         return true;
     }
